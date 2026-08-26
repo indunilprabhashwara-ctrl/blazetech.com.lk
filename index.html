@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blaze Tech - Securing Today. Innovating Tomorrow.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="season-summer time-sunset condition-clear">
+
+    <!-- Audio Element -->
+    <audio id="welcome-audio" src="welcome.mp3" preload="auto"></audio>
+
+    <!-- Dynamic Environment Background Overlays -->
+    <div class="bg-overlay"></div>
+    <div class="sun-moon-container">
+        <div class="celestial-body"></div>
+    </div>
+    <div class="weather-effects" id="weatherEffects"></div>
+
+    <!-- Live Environment Controls Widget -->
+    <div class="env-controls-widget glass-panel">
+        <div class="widget-header">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span>Environment Controls</span>
+        </div>
+        <button onclick="detectUserEnvironment()" class="btn-ctrl btn-auto" id="btn-auto">
+            <i class="fa-solid fa-location-crosshairs"></i> Auto-Detect Location
+        </button>
+        <div id="locationStatus" class="location-status">Manual Mode</div>
+        <div class="control-group">
+            <label>Season:</label>
+            <button onclick="setSeason('summer')" class="btn-ctrl active" id="btn-summer">Summer</button>
+            <button onclick="setSeason('winter')" class="btn-ctrl" id="btn-winter">Winter</button>
+        </div>
+        <div class="control-group">
+            <label>Time & Weather:</label>
+            <select id="timeWeatherSelect" onchange="updateEnvironment(this.value)">
+                <option value="morning">Morning (Clear)</option>
+                <option value="sunset" selected>Evening / Sunset</option>
+                <option value="night">Night (Clear)</option>
+                <option value="rain">Rainy Day</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="main-header glass-panel">
+        <div class="logo-container">
+            <a href="#hero" class="logo-link">
+                <img src="logo.png" alt="Blaze Tech Logo" class="site-logo" onerror="this.style.display='none'">
+            </a>
+            <div class="logo-text">
+                <h1>BLAZE TECH</h1>
+                <p>Securing Today. Innovating Tomorrow.</p>
+            </div>
+        </div>
+        <nav>
+            <a href="#pabx">PABX</a>
+            <a href="#network">Network & Wi-Fi</a>
+            <a href="#cabling">Cabling</a>
+            <a href="#cctv">CCTV</a>
+            <a href="#brands">Brands</a>
+            <a href="#contact" class="btn-contact">Contact Us</a>
+            <!-- Audio Toggle Button -->
+            <button id="audio-toggle-btn" class="btn-audio" aria-label="Toggle Voice Greeting">
+                <i class="fa-solid fa-volume-high" id="audio-icon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+    <div class="hero-content glass-panel">
+        <h2>ENTERPRISE IT INFRASTRUCTURE</h2>
+        <p>End-to-End Telephony, Networking, Cabling & Security Systems backed by over <strong>20 years of hands-on field experience</strong>.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>20+</h3>
+                <p>Years Field Experience</p>
+            </div>
+            <div class="stat-card">
+                <h3>2018</h3>
+                <p>Established</p>
+            </div>
+            <div class="stat-card">
+                <h3>ISLANDWIDE</h3>
+                <p>Field Coverage*</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Solutions & Technical Capabilities Section -->
+    <section id="solutions" class="section-container">
+        <h2 class="section-title">SOLUTIONS & TECHNICAL CAPABILITIES</h2>
+        <p class="section-subtitle">Comprehensive design, installation, commissioning, and maintenance across all key infrastructure domains.</p>
+
+        <div class="solutions-detail-wrapper">
+
+            <!-- Category 1: PABX Solutions -->
+            <article id="pabx" class="glass-card detail-card">
+                <div class="detail-banner-wrapper">
+                    <img src="https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?auto=format&fit=crop&w=1200&q=80" alt="PABX Telephony Systems" class="detail-banner-img">
+                </div>
+                <div class="detail-header">
+                    <i class="fa-solid fa-phone-volume category-icon"></i>
+                    <h2>1. PABX & Telephony Solutions</h2>
+                </div>
+                <p class="detail-intro">
+                    Communication is the backbone of any business operation. We design, deploy, and maintain robust voice systems customized for modern corporate environments, hotels, call centers, and multi-branch enterprises.
+                </p>
+
+                <div class="detail-subgrid">
+                    <!-- IP PBX -->
+                    <div class="sub-block">
+                        <h3><i class="fa-solid fa-network-wired"></i> A. IP PBX Systems</h3>
+                        <p class="brand-tagline"><strong>Supported Brands:</strong> Grandstream, Dinstar, Isabella</p>
+                        <p><strong>How It Works:</strong> IP PBX uses Voice over IP (VoIP) technology to route phone calls over your internal LAN or internet, replacing traditional copper phone lines.</p>
+                        <ul class="feature-list">
+                            <li><strong>SIP Trunking & Remote Extensions:</strong> Connect remote office branches, home workers, or mobile apps directly into the central phone system.</li>
+                            <li><strong>Auto-Attendant (IVR):</strong> Multi-level interactive voice response systems ("Press 1 for Sales, Press 2 for Support").</li>
+                            <li><strong>Call Queuing & CRM Integration:</strong> Route high-volume calls to available agents while logging analytics directly into management software.</li>
+                            <li><strong>Cost Optimization:</strong> Drastically reduces long-distance and international call expenses.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Analog PBX -->
+                    <div class="sub-block">
+                        <h3><i class="fa-solid fa-phone"></i> B. Analog PBX Systems</h3>
+                        <p class="brand-tagline"><strong>Supported Brands:</strong> NEC, Panasonic, Costel, Eltell</p>
+                        <p><strong>How It Works:</strong> Traditional PBX systems utilize standard twisted-pair copper wiring to connect physical telephone handsets through dedicated switches.</p>
+                        <ul class="feature-list">
+                            <li><strong>High Reliability:</strong> Operates independently of internet service availability and network bandwidth.</li>
+                            <li><strong>Ease of Operation:</strong> Ideal for small-to-medium offices, retail shops, or legacy hotel setups.</li>
+                            <li><strong>Hybrid Compatibility:</strong> Can be integrated with VoIP gateways to bridge legacy analog phones with modern IP networks.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Category 2: Network & Wi-Fi Solutions -->
+            <article id="network" class="glass-card detail-card">
+                <div class="detail-banner-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" alt="Networking and Wireless Solutions" class="detail-banner-img">
+                </div>
+                <div class="detail-header">
+                    <i class="fa-solid fa-wifi category-icon"></i>
+                    <h2>2. Network & Wi-Fi Solutions</h2>
+                </div>
+                <p class="detail-intro">
+                    A high-performing network is essential for seamless business workflows. We deliver high-density, low-latency switching networks paired with high-throughput wireless access solutions.
+                </p>
+
+                <div class="detail-subgrid">
+                    <!-- Switches -->
+                    <div class="sub-block">
+                        <h3><i class="fa-solid fa-server"></i> A. Network Switches</h3>
+                        <p class="brand-tagline"><strong>Supported Brands:</strong> Cisco, Grandstream, UniFi, Ruijie, TP-Link, D-Link, LevelOne</p>
+                        <ul class="feature-list">
+                            <li><strong>Managed Switches (Layer 2 & Layer 3):</strong> Enable VLAN segmentation, traffic prioritizing (QoS), and network isolation for guest Wi-Fi, staff data, and CCTV surveillance.</li>
+                            <li><strong>Power over Ethernet (PoE / PoE+ / PoE++):</strong> Delivers power and data over a single Ethernet cable to IP cameras, APs, and IP phones.</li>
+                            <li><strong>High Throughput & Uplinks:</strong> Enterprise gigabit and 10G SFP/SFP+ fiber uplinks to handle data-heavy traffic without bottlenecks.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Access Points -->
+                    <div class="sub-block">
+                        <h3><i class="fa-solid fa-tower-cell"></i> B. Wi-Fi Access Points (APs)</h3>
+                        <p class="brand-tagline"><strong>Supported Brands:</strong> Cisco, Grandstream, UniFi, Ruijie, TP-Link, Aruba</p>
+                        <ul class="feature-list">
+                            <li><strong>Seamless Fast Roaming (802.11k/v/r):</strong> Allows mobile users and handheld scanners to move across large spaces without dropping connection.</li>
+                            <li><strong>Heatmap & RF Optimization:</strong> Site surveys ensure zero dead zones while minimizing signal interference.</li>
+                            <li><strong>Captive Portal & Guest Access:</strong> Customized branded login pages for guests with bandwidth limits and voucher management.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Category 3: Infrastructure Cabling -->
+            <article id="cabling" class="glass-card detail-card">
+                <div class="detail-banner-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Structured Cabling and Fiber Optics" class="detail-banner-img">
+                </div>
+                <div class="detail-header">
+                    <i class="fa-solid fa-diagram-project category-icon"></i>
+                    <h2>3. Infrastructure Cabling</h2>
+                </div>
+                <p class="detail-intro">
+                    Physical cabling is the foundational bedrock of all enterprise IT hardware. Poor cabling causes up to 70% of network downtime. We provide certified cabling installations built to international engineering standards.
+                </p>
+
+                <div class="detail-subgrid">
+                    <!-- Copper Cabling -->
+                    <div class="sub-block">
+                        <h3><i class="fa-solid fa-ethernet"></i> A. Structured Copper Cabling (Cat6 / Cat6A)</h3>
+                        <p class="brand-tagline"><strong>Supported Brands:</strong> Nikomax, Nikkola, Hikvision, Prolink</p>
+                        <p><strong>Use Cases:</strong> Connecting workstation PCs, IP phones, access points, and surveillance cameras to network switches.</p>
+                        <ul class="feature-list">
+                            <li>Performance speeds up to 10 Gbps with enhanced shielding against electromagnetic interference (EMI).</li>
+                            <li>Color-coded patching, rack cable management, and modular patch panel terminations.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Fiber Optic -->
+                    <div class="sub-block">
+                        <h3><i class="fa-solid fa-bolt"></i> B. Fiber Optic Solutions (OM3 Multimode / Singlemode)</h3>
+                        <p><strong>Applications:</strong> Inter-floor riser backbones, building-to-building links, outdoor field deployments, and long-distance connectivity.</p>
+                        <ul class="feature-list">
+                            <li><strong>Indoor & Outdoor Armored Cables:</strong> Resistant to moisture, severe weather, and physical damage.</li>
+                            <li><strong>Precision Fusion Splicing & OTDR Testing:</strong> Guarantees minimal light loss and maximum throughput.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Category 4: CCTV Solutions -->
+            <article id="cctv" class="glass-card detail-card">
+                <div class="detail-banner-wrapper">
+                    <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=80" alt="CCTV Surveillance Security Systems" class="detail-banner-img">
+                </div>
+                <div class="detail-header">
+                    <i class="fa-solid fa-shield-halved category-icon"></i>
+                    <h2>4. CCTV & Surveillance Solutions</h2>
+                </div>
+                <p class="detail-intro">
+                    Protecting physical assets and staff requires intelligent, high-resolution surveillance systems with proactive threat detection.
+                </p>
+
+                <div class="sub-block full-width">
+                    <p class="brand-tagline"><strong>Supported Brands:</strong> Hikvision, UNV, TVT, Tiandy, Dahua</p>
+                    <ul class="feature-list">
+                        <li><strong>High-Definition IP & Analog Systems:</strong> Clear resolution ranging from 2MP up to 4K Ultra HD for crisp image capture.</li>
+                        <li><strong>Night Vision & Full-Color Technology:</strong> Advanced low-light sensors (ColorVu / LightHunter) delivering full-color video in total darkness.</li>
+                        <li><strong>Smart AI Analytics:</strong> Motion detection, perimeter intrusion detection, line crossing, and human/vehicle classification.</li>
+                        <li><strong>Centralized NVR/DVR & Mobile Viewing:</strong> Secure local storage on surveillance-grade hard drives with encrypted remote mobile access.</li>
+                    </ul>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands" class="section-container">
+        <h2 class="section-title">BRANDS WE OFFER</h2>
+        
+        <div class="brands-wrapper">
+            <!-- PABX SOLUTIONS -->
+            <div class="glass-card brand-category-card">
+                <div class="card-header">PABX & TELEPHONY (IP & ANALOG)</div>
+                <div class="brand-logo-grid">
+                    <a href="https://www.grandstream.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://www.grandstream.com/hs-fs/hubfs/raw_assets/public/Grandstream_Feb_2021/images/logo-grandstream-low-web.png?width=300&height=102&name=logo-grandstream-low-web.png" alt="Grandstream">
+                    </a>
+                    <a href="https://www.dinstar.com" target="_blank" rel="noopener noreferrer" class="logo-item text-fallback"><span>DINSTAR</span></a>
+                    <a href="#" class="logo-item text-fallback"><span>ISABELLA</span></a>
+                    <a href="https://www.nec.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/NEC_logo.svg" alt="NEC">
+                    </a>
+                    <a href="https://www.panasonic.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Panasonic_logo.svg" alt="Panasonic">
+                    </a>
+                    <a href="#" class="logo-item text-fallback"><span>COSTEL</span></a>
+                    <a href="#" class="logo-item text-fallback"><span>ELTELL</span></a>
+                </div>
+            </div>
+
+            <!-- NETWORKING & WI-FI -->
+            <div class="glass-card brand-category-card">
+                <div class="card-header">NETWORKING & WI-FI SOLUTIONS</div>
+                <div class="brand-logo-grid">
+                    <a href="https://www.cisco.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco">
+                    </a>
+                    <a href="https://www.grandstream.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://www.grandstream.com/hs-fs/hubfs/raw_assets/public/Grandstream_Feb_2021/images/logo-grandstream-low-web.png?width=300&height=102&name=logo-grandstream-low-web.png" alt="Grandstream">
+                    </a>
+                    <a href="https://ui.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Ubiquiti_Logo.svg" alt="UniFi">
+                    </a>
+                    <a href="https://www.ruijienetworks.com" target="_blank" rel="noopener noreferrer" class="logo-item text-fallback"><span>RUIJIE</span></a>
+                    <a href="https://www.tp-link.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/TP-Link_logo.svg" alt="TP-Link">
+                    </a>
+                    <a href="https://www.dlink.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/D-Link_logo.svg" alt="D-Link">
+                    </a>
+                    <a href="https://www.arubanetworks.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Aruba_Networks_logo.svg" alt="Aruba">
+                    </a>
+                    <a href="#" class="logo-item text-fallback"><span>LEVEL ONE</span></a>
+                </div>
+            </div>
+
+            <!-- INFRASTRUCTURE CABLING -->
+            <div class="glass-card brand-category-card">
+                <div class="card-header">INFRASTRUCTURE & FIBER CABLING</div>
+                <div class="brand-logo-grid">
+                    <a href="#" class="logo-item text-fallback"><span>NIKOMAX</span></a>
+                    <a href="#" class="logo-item text-fallback"><span>NIKKOLA</span></a>
+                    <a href="https://www.hikvision.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Hikvision_logo.svg" alt="Hikvision">
+                    </a>
+                    <a href="https://www.prolink2u.com" target="_blank" rel="noopener noreferrer" class="logo-item text-fallback"><span>PROLINK</span></a>
+                    <a href="#" class="logo-item text-fallback"><span>OM3 FIBER</span></a>
+                </div>
+            </div>
+
+            <!-- CCTV & SURVEILLANCE -->
+            <div class="glass-card brand-category-card">
+                <div class="card-header">CCTV & SURVEILLANCE</div>
+                <div class="brand-logo-grid">
+                    <a href="https://www.hikvision.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Hikvision_logo.svg" alt="Hikvision">
+                    </a>
+                    <a href="https://www.uniview.com" target="_blank" rel="noopener noreferrer" class="logo-item text-fallback"><span>UNV</span></a>
+                    <a href="http://en.tvt.cn" target="_blank" rel="noopener noreferrer" class="logo-item text-fallback"><span>TVT</span></a>
+                    <a href="http://www.tiandy.com" target="_blank" rel="noopener noreferrer" class="logo-item text-fallback"><span>TIANDY</span></a>
+                    <a href="https://www.dahuasecurity.com" target="_blank" rel="noopener noreferrer" class="logo-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Dahua_Technology_logo.svg" alt="Dahua">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Info -->
+    <footer id="contact" class="main-footer glass-panel">
+        <div class="footer-info">
+            <div><i class="fa-solid fa-location-dot"></i> 352/1A, Munamalgahawatta Road, Polhena, Kelaniya.</div>
+            <div><i class="fa-solid fa-phone"></i> 0766616520 / 0714235699</div>
+            <div><i class="fa-solid fa-envelope"></i> blazetechmail@gmail.com</div>
+        </div>
+        <div class="footer-copyright">
+            &copy; Blaze Tech. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
